@@ -1,0 +1,12 @@
+
+<div class="grid grid-cols-3 gap-4">
+  <div *ngFor="let img of captchaImages" 
+       (click)="toggleSelect(img)"
+       [class.border-4]="img.selected"
+       [class.border-blue-500]="img.selected"
+       class="cursor-pointer rounded overflow-hidden">
+    <img [src]="'assets/' + img.url" 
+         alt="{{img.type}}" 
+         class="w-full h-24 object-cover">
+  </div>
+</div>

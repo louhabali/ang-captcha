@@ -1,0 +1,45 @@
+<div class="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+  <div class="mb-6 text-center">
+    <h3 class="text-2xl font-semibold mb-2">
+      Captcha level {{ stateService.getLevel() }}
+    </h3>
+    <p *ngIf="level" class="text-gray-600">{{level.getInstruction()}}</p>
+  </div>
+
+
+  <div class="w-full max-w-md mx-auto mt-6 my-5">
+    <div class="flex justify-between mb-1 text-sm font-medium">
+      <span>Level {{ stateService.getLevel() }}</span>
+      <span>{{ stateService.getLevel() }}/{{ stateService.getMaxLevel() }}</span>
+    </div>
+
+    <div class="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
+      <div class="bg-blue-500 h-4 transition-all duration-500" [style.width.%]="stateService.getProgressPercentage()">
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="mb-6 flex justify-center items-center h-95 bg-gray-100 rounded-lg">
+    <app-level1 *ngIf="stateService.getLevel() === 1"></app-level1>
+    <app-level2 *ngIf="stateService.getLevel() === 2"></app-level2>
+    <app-level3 *ngIf="stateService.getLevel() === 3"></app-level3>
+  </div>
+
+  <div class="mb-6 text-center" *ngIf="errorMessage">
+    <p class="text-red-600">{{ errorMessage }}</p>
+  </div>
+
+  <div class="flex justify-between">
+    <button type="button" (click)="previousLevel()"
+      class="px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg transition cursor-pointer">
+      Previous
+    </button>
+
+    <button type="button" (click)="nextLevel()"
+      class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition cursor-pointer">
+      {{ stateService.isMaxLevel() ? 'View result' : 'Next' }}
+    </button>
+  </div>
+</div>

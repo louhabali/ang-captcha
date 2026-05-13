@@ -1,0 +1,6 @@
+<div class="flex flex-col items-center gap-4 mt-10">
+  <canvas #captchaCanvas width="220" height="80" class="border rounded bg-gray-100"></canvas>
+
+  <input #captchaInput *ngIf="level" [(ngModel)]="level.input" type="text" placeholder="Enter Captcha"
+    class="px-3 py-2 border rounded w-48 text-center" />
+</div>

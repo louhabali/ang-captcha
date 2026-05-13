@@ -1,0 +1,46 @@
+<div class="max-w-md mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+  <!-- Header -->
+  <div class="mb-6 text-center">
+    <h1 class="text-3xl font-bold mb-2">Your Result</h1>
+    <p class="text-gray-700 text-lg">
+      You reached level 
+    </p>
+  </div>
+
+  <!-- Levels Table -->
+  <div class="mb-6">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-100">
+          <th class="px-4 py-2 border">Level</th>
+          <th class="px-4 py-2 border">Attempts</th>
+          <th class="px-4 py-2 border">Passed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lvl of stateService.getState().levels">
+          <td class="px-4 py-2 border">{{ lvl.n }}</td>
+          <td class="px-4 py-2 border">{{ lvl.numberOfAttempts }}</td>
+          <td class="px-4 py-2 border">
+            <span
+              [class.text-green-600]="lvl.isPassed"
+              [class.text-red-600]="!lvl.isPassed"
+              class="font-semibold"
+            >
+              {{ lvl.isPassed ? 'Valid' : 'Invalid' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-center">
+    <button
+      (click)="restart()"
+      class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition"
+    >
+      Restart
+    </button>
+  </div>
+</div>
