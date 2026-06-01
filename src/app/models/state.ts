@@ -31,13 +31,6 @@ export class State {
     }
   }
 
-  /*
-   * Converts State instance into a plain JSON object.
-   * Useful for:
-   * - localStorage
-   * - APIs
-   * - database storage
-   */
   public toJSON() {
     return {
       level: this.level,
@@ -64,10 +57,6 @@ export class State {
     };
   }
 
-  /*
-   * Recreates a State object from saved JSON.
-   * Opposite of toJSON().
-   */
   public static fromJSON(json: any): State {
 
     const level =
@@ -185,25 +174,13 @@ export class Level {
    * Checks whether the user solved the captcha.
    */
   public isCorrect(): boolean {
-
-    // Image captcha validation
+  
     if (this.n === 3) {
+    return this.captchaImages.every(
+      img => img.selected === (img.type === 'tom')
+    );
+  }
 
-      return this.captchaImages.every(img => {
-
-        // Jerry selected => wrong
-        if (img.selected && img.type === 'jerry')
-          return false;
-
-        // Tom not selected => wrong
-        if (!img.selected && img.type === 'tom')
-          return false;
-
-        return true;
-      });
-    }
-
-    // Text and math captcha validation
     return this.input === this.solution;
   }
 
