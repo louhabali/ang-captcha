@@ -11,10 +11,10 @@
   <div class="mb-6">
     <table class="w-full text-left border-collapse">
       <thead>
-        <tr class="bg-gray-100">
+        <tr class="bg-black text-white">
           <th class="px-4 py-2 border">Level</th>
           <th class="px-4 py-2 border">Attempts</th>
-          <th class="px-4 py-2 border">Passed</th>
+          <th class="px-4 py-2 border">State</th>
         </tr>
       </thead>
       <tbody>
@@ -23,7 +23,7 @@
           <td class="px-4 py-2 border">{{ lvl.numberOfAttempts }}</td>
           <td class="px-4 py-2 border">
             <span
-              [class.text-green-600]="lvl.isPassed"
+              [class.text-black-600]="lvl.isPassed"
               [class.text-red-600]="!lvl.isPassed"
               class="font-semibold"
             >
@@ -38,7 +38,7 @@
   <div class="text-center">
     <button
       (click)="restart()"
-      class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition"
+      class="px-6 py-2 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg transition"
     >
       Restart
     </button>
