@@ -58,10 +58,6 @@ export class StateService {
     return this.state.levels[this.state.level - 1];
   }
 
-  public getLevelSolution(n: number): string {
-    return this.state.levels[n - 1].solution;
-  }
-
   public getLevelProblem(n: number): string {
     return this.state.levels[n - 1].problem;
   }
@@ -116,28 +112,7 @@ export class StateService {
     return this.state;
   }
 
-  // ---------- SCORES METHODS ----------
-
   public getProgressPercentage(): number {
     return (this.state.level / this.maxLevel) * 100;
-  }
-
-
-  public setScore(level: string, score: string): void {
-    this.state.scores.set(level, score);
-    this.saveState();
-  }
-
-  public getScore(level: string): string | undefined {
-    return this.state.scores.get(level);
-  }
-
-  public getAllScores(): Map<string, string> {
-    return this.state.scores;
-  }
-
-  public clearScores(): void {
-    this.state.scores.clear();
-    this.saveState();
   }
 }
