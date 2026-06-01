@@ -74,7 +74,6 @@ export class StateService {
     this.state.level = 1;
     this.state.isDone = false;
     this.state.isStarted = false;
-    this.state.scores.clear();
     for (let lvl of this.state.levels) {
       lvl.reset();
     }
